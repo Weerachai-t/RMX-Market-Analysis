@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 
 export async function POST(
-  req: Request
+  request: Request
 ) {
-  const body = await req.json();
+  const body = await request.json();
 
   if (
     body.username === "admin" &&
