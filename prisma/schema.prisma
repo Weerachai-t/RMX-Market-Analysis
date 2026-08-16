@@ -40,3 +40,69 @@ model SalesVolume {
 
   createdAt DateTime @default(now())
 }
+model Plant {
+
+id String @id @default(uuid())
+code String @unique
+name String
+province String
+address String?
+latitude Float?
+longitude Float?
+phone String?
+website String?
+certified Boolean @default(true)
+capacity Float?
+sales SalesVolume[]
+}
+model Certificate {
+  id            String @id @default(uuid())
+
+  plantId       String
+
+  certificateType String
+
+  issueDate     DateTime?
+
+  expiryDate    DateTime?
+
+  verified      Boolean @default(false)
+}
+model RFQ {
+  id            String @id @default(uuid())
+
+  companyName   String
+
+  projectName   String
+
+  province      String
+
+  concreteType  String
+
+  volume        Float
+
+  status        String
+
+  createdAt     DateTime @default(now())
+}
+model Plant {
+  id            String   @id @default(uuid())
+  code          String   @unique
+
+  name          String
+
+  province      String
+  district      String?
+
+  phone         String?
+  email         String?
+
+  latitude      Float?
+  longitude     Float?
+
+  capacity      Float?
+
+  verified      Boolean @default(false)
+
+  createdAt     DateTime @default(now())
+}
